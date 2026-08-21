@@ -1,14 +1,15 @@
 stage('SonarQube Analysis') {
     steps {
         withSonarQubeEnv('SonarQube') {
-            withSonarQubeScannerEnv('SonarScanner') {
-                sh '''
-                    sonar-scanner \
+            script {
+                def scannerHome = tool 'SonarScanner'
+                sh """
+                    ${scannerHome}/bin/sonar-scanner \
                       -Dsonar.projectKey=nodejs-sonarqube-project \
-                      -Dsonar.projectName="NodeJS-SonarQube-Project" \
+                      -Dsonar.projectName=NodeJS-SonarQube-Project \
                       -Dsonar.sources=. \
                       -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
-                '''
+                """
             }
         }
     }
