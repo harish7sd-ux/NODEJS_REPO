@@ -1,8 +1,5 @@
-function add(a, b) {
-    return a + b;
-}
+const { add } = require('./app');
 
-console.log("NodeJS SonarQube Demo");
-console.log(add(10, 20));
-
-module.exports = { add };
+test('adds 10 + 20 correctly', () => {
+    expect(add(10, 20)).toBe(30);
+});
